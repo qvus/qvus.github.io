@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Экзопланеты Кеплера — Полный Анализ</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+      color: #e0f7fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at bottom, #0b132b 0%, #020814 100%);
+      z-index: -2;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--duration, 5s) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid #1a73e8;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(to right, #81d4fa, #1e88e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2rem 0 1.2rem;
+      color: #4fc3f7;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      margin: 1.5rem 0 1rem;
+      color: #29b6f6;
+    }
+
+    p, li {
+      margin-bottom: 0.8rem;
+    }
+
+    a {
+      color: #4dd0e1;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: rgba(10, 25, 47, 0.7);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #1a237e;
+    }
+
+    th {
+      background: rgba(26, 35, 126, 0.85);
+      color: #bbdefb;
+    }
+
+    tr:hover {
+      background: rgba(33, 150, 243, 0.1);
+    }
+
+    .planet-page {
+      display: none;
+      padding: 2rem 0;
+      background: rgba(5, 15, 35, 0.6);
+      border-radius: 15px;
+      margin: 2rem 0;
+    }
+
+    .planet-page:target {
+      display: block;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin: 1rem 0;
+      padding: 0.6rem 1.2rem;
+      background: #1e88e5;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-btn:hover {
+      background: #1976d2;
+    }
+
+    .param-expl {
+      background: rgba(10, 30, 60, 0.5);
+      padding: 1.2rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding: 2rem;
+      color: #546e7a;
+      border-top: 1px solid #1a237e;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 1rem; }
+      h1 { font-size: 2rem; }
+      table { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <div id="home">
+    <header>
+      <h1>🔭 Экзопланеты Кеплера — Полный Анализ</h1>
+      <p>Более 2600 миров, открытых NASA. Здесь — самые значимые из них.</p>
+    </header>
+
+    <section>
+      <h2>Пояснение параметров</h2>
+      <div class="param-expl">
+        <p><strong>Радиус</strong> — размер планеты, выраженный в радиусах Земли (R⊕).<br>
+        1 R⊕ = 6 371 км. Например, радиус 2.0 R⊕ означает, что планета вдвое крупнее Земли.</p>
+        <p><strong>Орбитальный период</strong> — время, за которое планета совершает один полный оборот вокруг своей звезды (в земных сутках).</p>
+        <p><strong>В зоне обитаемости</strong> — означает, что планета находится на таком расстоянии от звезды, где теоретически возможна жидкая вода на поверхности при наличии подходящей атмосферы. Это не гарантирует обитаемость, но делает планету интересной для дальнейшего изучения.</p>
+      </div>
+
+      <h2>Ключевые экзопланеты миссии Kepler</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Планета</th>
+            <th>Радиус (R⊕)</th>
+            <th>Период (дни)</th>
+            <th>В зоне обитаемости</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="#kepler-22b">Kepler-22b</a></td><td>2.4</td><td>290</td><td>Да</td></tr>
+          <tr><td><a href="#kepler-186f">Kepler-186f</a></td><td>1.1</td><td>130</td><td>Да</td></tr>
+          <tr><td><a href="#kepler-452b">Kepler-452b</a></td><td>1.6</td><td>385</td><td>Да</td></tr>
+          <tr><td><a href="#kepler-62f">Kepler-62f</a></td><td>1.4</td><td>267</td><td>Да</td></tr>
+          <tr><td><a href="#kepler-442b">Kepler-442b</a></td><td>1.3</td><td>112</td><td>Да</td></tr>
+          <tr><td><a href="#kepler-16b">Kepler-16b</a></td><td>8.4</td><td>229</td><td>Нет</td></tr>
+          <tr><td><a href="#kepler-10b">Kepler-10b</a></td><td>1.4</td><td>0.84</td><td>Нет</td></tr>
+          <tr><td><a href="#kepler-11">Kepler-11 (b–g)</a></td><td>1.8–4.2</td><td>10–118</td><td>Нет</td></tr>
+          <tr><td><a href="#kepler-37b">Kepler-37b</a></td><td>0.3</td><td>13.4</td><td>Нет</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <div id="kepler-22b" class="planet-page">
+    <a href="#home" class="back-btn">← Назад к списку</a>
+    <h3>Kepler-22b</h3>
+    <p><strong>Расстояние:</strong> 638 световых лет (созвездие Лебедя)<br>
+    <strong>Звезда:</strong> Kepler-22 (G5V, масса 0.97 M☉, температура 5518 K)<br>
+    <strong>Радиус:</strong> 2.38 ± 0.13 R⊕<br>
+    <strong>Масса:</strong> неизвестна точно (оценка ~10–35 M⊕)<br>
+    <strong>Орбитальный период:</strong> 289.9 дней<br>
+    <strong>Равновесная температура:</strong> ~262 K (-11°C)<br>
+    <strong>Год открытия:</strong> 2011 (первая подтверждённая планета Кеплера в обитаемой зоне)<br>
+    <strong>Метод подтверждения:</strong> транзит + наземные радиальные скорости</p>
+    <p>Kepler-22b получает на 15% меньше энергии от своей звезды, чем Земля от Солнца. Это делает её кандидатом в «океанические миры» — планеты, полностью покрытые глубоким океаном. Плотность неизвестна, но если она ниже 2 г/см³, вероятно, это мини-Нептун с толстой атмосферой. Однако при наличии парниковых газов поверхность может быть пригодна для жидкой воды.</p>
+    <p><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-22%20b" target="_blank">Официальные данные NASA →</a></p>
+  </div>
+
+  <div id="kepler-186f" class="planet-page">
+    <a href="#home" class="back-btn">← Назад к списку</a>
+    <h3>Kepler-186f</h3>
+    <p><strong>Расстояние:</strong> 582 световых года (созвездие Лебедя)<br>
+    <strong>Звезда:</strong> Kepler-186 (M1V, красный карлик, масса 0.54 M☉, температура 3755 K)<br>
+    <strong>Радиус:</strong> 1.06 ± 0.09 R⊕<br>
+    <strong>Масса:</strong> не измерена (оценка ~1.4 M⊕)<br>
+    <strong>Орбитальный период:</strong> 129.9 дней<br>
+    <strong>Равновесная температура:</strong> ~188 K (-85°C) без атмосферы<br>
+    <strong>Год открытия:</strong> 2014<br>
+    <strong>Особенность:</strong> первая подтверждённая Землеподобная планета в обитаемой зоне</p>
+    <p>Kepler-186f вращается на внешней границе обитаемой зоны своей звезды. Для поддержания жидкой воды ей необходима атмосфера с парниковыми газами (например, CO₂). Её звезда излучает в основном в инфракрасном диапазоне, что может влиять на фотосинтез. Это важнейший объект для будущих исследований атмосфер с помощью JWST.</p>
+    <p><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-186%20f" target="_blank">Официальные данные NASA →</a></p>
+  </div>
+
+  <div id="kepler-452b" class="planet-page">
+    <a href="#home" class="back-btn">← Назад к списку</a>
+    <h3>Kepler-452b</h3>
+    <p><strong>Расстояние:</strong> 1402 световых года<br>
+    <strong>Звезда:</strong> Kepler-452 (G2V, почти идентична Солнцу, возраст ~6 млрд лет)<br>
+    <strong>Радиус:</strong> 1.63 ± 0.10 R⊕<br>
+    <strong>Масса:</strong> оценка ~5 M⊕<br>
+    <strong>Орбитальный период:</strong> 384.8 дня<br>
+    <strong>Равновесная температура:</strong> ~265 K (-8°C)<br>
+    <strong>Год открытия:</strong> 2015<br>
+    <strong>Прозвище:</strong> «Земля 2.0»</p>
+    <p>Kepler-452b — самая близкая по параметрам к Земле планета у солнцеподобной звезды. Её орбита почти идентична земной (1.05 а.е.). Системе 6 миллиардов лет — на 1.5 млрд старше Солнечной. Это даёт уникальную возможность изучать долгосрочную эволюцию обитаемых миров. Модели показывают, что при наличии активного вулканизма и углеродного цикла климат может оставаться стабильным миллиарды лет.</p>
+    <p><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-452%20b" target="_blank">Официальные данные NASA →</a></p>
+  </div>
+
+  <div id="kepler-62f" class="planet-page">
+    <a href="#home" class="back-btn">← Назад к списку</a>
+    <h3>Kepler-62f</h3>
+    <p><strong>Расстояние:</strong> 990 световых лет<br>
+    <strong>Звезда:</strong> Kepler-62 (K2V, масса 0.69 M☉, температура 4925 K)<br>
+    <strong>Радиус:</strong> 1.41 ± 0.07 R⊕<br>
+    <strong>Масса:</strong> оценка ~2.8 M⊕<br>
+    <strong>Орбитальный период:</strong> 267.3 дня<br>
+    <strong>Равновесная температура:</strong> ~208 K (-65°C) без атмосферы<br>
+    <strong>Год открытия:</strong> 2013<br>
+    <strong>Система:</strong> 5 планет (e и f — в обитаемой зоне)</p>
+    <p>Kepler-62f считается одной из самых перспективных суперземель для обитаемости. Климатические модели (NASA, 2015) показывают, что при атмосфере с CO₂ > 1 бар поверхность может быть тёплой даже на внешней границе обитаемой зоны. Её звезда старше Солнца (~7 млрд лет), что увеличивает шансы на развитие жизни.</p>
+    <p><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-62%20f" target="_blank">Официальные данные NASA →</a></p>
+  </div>
+
+  <div id="kepler-442b" class="planet-page">
+    <a href="#home" class="back-btn">← Назад к списку</a>
+    <h3>Kepler-442b</h3>
+    <p><strong>Расстояние:</strong> 1206 световых лет<br>
+    <strong>Звезда:</strong> Kepler-442 (K5V, масса 0.61 M☉, температура 4402 K)<br>
+    <strong>Радиус:</strong> 1.34 ± 0.09 R⊕<br>
+    <strong>Масса:</strong> оценка ~2.3 M⊕<br>
+    <strong>Орбитальный период:</strong> 112.3 дня<br>
+    <strong>Равновесная температура:</strong> ~233 K (-40°C)<br>
+    <strong>Индекс подобия Земле (ESI):</strong> 0.84 (один из самых высоких)<br>
+    <strong>Год открытия:</strong> 2015</p>
+    <p>Kepler-442b получает ~70% солнечного света, что всё ещё достаточно для обитаемости при умеренной атмосфере. Вероятность того, что она находится в обитаемой зоне, оценивается в 97%. Это один из лучших кандидатов для поиска биосигнатур в будущем.</p>
+    <p><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-442%20b" target="_blank">Официальные данные NASA →</a></p>
+  </div>
+
+  <div id="kepler-16b" class="planet-page">
+    <a href="#home" class="back-btn">← Назад к списку</a>
+    <h3>Kepler-16b</h3>
+    <p><strong>Расстояние:</strong> 245 световых лет<br>
+    <strong>Звезда:</strong> двойная система Kepler-16 A (K5V) + B (M4V)<br>
+    <strong>Радиус:</strong> 0.754 RJ = 8.44 R⊕<br>
+    <strong>Масса:</strong> 0.333 MJ = 106 M⊕<br>
+    <strong>Орбитальный период:</strong> 228.8 дня<br>
+    <strong>Температура:</strong> ~230 K (-43°C)<br>
+    <strong>Год открытия:</strong> 2011<br>
+    <strong>Особенность:</strong> первая подтверждённая планета у двойной звезды</p>
+    <p>Kepler-16b — газовый гигант, похожий на Сатурн, вращающийся вокруг двух звёзд. Его открытие доказало, что планеты могут формироваться в сложных гравитационных условиях. Хотя сама планета необитаема, её гипотетические спутники могли бы быть пригодны для жизни. Этот мир вдохновил научное сообщество и стал культурным символом («Татуин» из «Звёздных войн»).</p>
+    <p><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-16%20b" target="_blank">Официальные данные NASA →</a></p>
+  </div>
+
+  <div id="kepler-10b" class="planet-page">
+    <a href="#home" class="back-btn">← Назад к списку</a>
+    <h3>Kepler-10b</h3>
+    <p><strong>Расстояние:</strong> 617 световых лет<br>
+    <strong>Звезда:</strong> Kepler-10 (G-type, старше Солнца)<br>
+    <strong>Радиус:</strong> 1.416 R⊕<br>
+    <strong>Масса:</strong> 3.33 M⊕<br>
+    <strong>Плотность:</strong> 8.8 ± 2.1 г/см³ (каменистая, как Земля)<br>
+    <strong>Орбитальный период:</strong> 0.837 дня<br>
+    <strong>Температура:</strong> ~1800 K<br>
+    <strong>Год открытия:</strong> 2011<br>
+    <strong>Значение:</strong> первая подтверждённая каменистая экзопланета Кеплера</p>
+    <p>Kepler-10b — раскалённый мир, вращающийся в 20 раз ближе к звезде, чем Меркурий к Солнцу. День на ней длится менее 20 часов. Поверхность, вероятно, покрыта лавой. Это открытие доказало, что телескоп Kepler способен обнаруживать планеты земного типа, что стало прорывом в экзопланетологии.</p>
+    <p><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-10%20b" target="_blank">Официальные данные NASA →</a></p>
+  </div>
+
+  <div id="kepler-11" class="planet-page">
+    <a href="#home" class="back-btn">← Назад к списку</a>
+    <h3>Kepler-11 (система b–g)</h3>
+    <p><strong>Расстояние:</strong> 2170 световых лет<br>
+    <strong>Звезда:</strong> Kepler-11 (G-type, масса 0.95 M☉)<br>
+    <strong>Планеты:</strong> 6 (b, c, d, e, f, g)<br>
+    <strong>Радиусы:</strong> от 1.8 до 4.2 R⊕<br>
+    <strong>Массы:</strong> от 2 до 13 M⊕<br>
+    <strong>Периоды:</strong> от 10 до 118 дней<br>
+    <strong>Год открытия:</strong> 2011<br>
+    <strong>Особенность:</strong> самая плотная известная планетная система</p>
+    <p>Все шесть планет Kepler-11 вращаются ближе к своей звезде, чем Венера к Солнцу. Их орбиты почти идеально круговые и лежат в одной плоскости (наклон < 1°). Это указывает на спокойную эволюцию без крупных столкновений. Плотности планет низкие, что говорит о наличии толстых атмосфер водорода/гелия даже у самых маленьких. Система стала ключевой для понимания формирования компактных планетных систем.</p>
+    <p><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-11%20b" target="_blank">Официальные данные NASA →</a></p>
+  </div>
+
+  <div id="kepler-37b" class="planet-page">
+    <a href="#home" class="back-btn">← Назад к списку</a>
+    <h3>Kepler-37b</h3>
+    <p><strong>Расстояние:</strong> 215 световых лет<br>
+    <strong>Звезда:</strong> Kepler-37 (G-type, немного меньше Солнца)<br>
+    <strong>Радиус:</strong> 0.30 ± 0.02 R⊕ (меньше Меркурия!)<br>
+    <strong>Масса:</strong> неизвестна (оценка < 1 M⊕)<br>
+    <strong>Орбитальный период:</strong> 13.37 дня<br>
+    <strong>Температура:</strong> ~700 K<br>
+    <strong>Год открытия:</strong> 2013<br>
+    <strong>Значение:</strong> самая маленькая экзопланета, найденная на тот момент</p>
+    <p>Kepler-37b — каменистая планета без атмосферы, по размеру близка к Луне. Её открытие продемонстрировало невероятную чувствительность телескопа Kepler. В той же системе обнаружены Kepler-37c (0.74 R⊕) и Kepler-37d (1.99 R⊕), что делает её первой системой с планетами меньше Земли.</p>
+    <p><a href="https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-37%20b" target="_blank">Официальные данные NASA →</a></p>
+  </div>
+
+  <footer>
+    <p>Источники: NASA Exoplanet Archive, Kepler Mission Final Data Release (DR25), научные публикации (2011–2025)</p>
+    <p>Данные актуальны на октябрь 2025 года</p>
+  </footer>
+</div>
+
+<script>
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 200; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.width = `${Math.random() * 3}px`;
+    star.style.height = star.style.width;
+    star.style.left = `${Math.random() * 100}%`;
+    star.style.top = `${Math.random() * 100}%`;
+    star.style.setProperty('--duration', `${2 + Math.random() * 8}s`);
+    starsContainer.appendChild(star);
+  }
+</script>
+</body>
+</html>
